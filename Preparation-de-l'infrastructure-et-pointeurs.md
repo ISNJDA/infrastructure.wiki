@@ -11,7 +11,7 @@
 ## Développement du contenu
 
 * SONIC PI - environnement de programmation sonore - mais ca ne fonctionne que sur le Raspberry Pi
-* SCRATCH - réalisation d'animations en Scratch avec conversion vers format vidéo - ou visionneuse Scratch
+* SCRATCH - réalisation d'animations en Scratch avec conversion vers format vidéo - ou visionneuse Scratch FLASH (nécessite Flash Player)
 * LibreOffice - conversion possible d'une présentation type slideshow avec animations vers HTML 5 + Animations CSS ?
 * Application Web GUI - http://pyjs.org/ avec un packaging OPENSOCIAL
 * Blockly - environnement Google de programmation comme Scratch, qui produit du code Python et Javascript - https://code.google.com/p/blockly/
