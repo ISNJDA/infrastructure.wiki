@@ -23,7 +23,8 @@
 
 * UPnP - Python
 * Alljoyn (D-BUS with Peer to Peer capabilities)
-
+* GSTREAMER - GMediaRenderer
+* Phonegap multimedia support
 
 
 
