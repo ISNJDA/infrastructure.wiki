@@ -22,8 +22,8 @@
 ## Protocoles et standards
 
 * UPnP - Python
-* Chromecast 
-* Alljoyn
+* Alljoyn (D-BUS with Peer to Peer capabilities)
+
 
 
 
