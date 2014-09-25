@@ -17,6 +17,7 @@
 * Blockly - environnement Google de programmation comme Scratch, qui produit du code Python et Javascript - https://code.google.com/p/blockly/
   * Blockly Games - un environnement de programmation pour jouer a des jeux de programmation tres simples
   * Made With Code - des projets Blockly tres simples pour apprendre les bases de la programmation - faire une GIF animee, programmer un bracelet 3D imprimable etc.. - https://www.madewithcode.com/projects
+* SNAP - une version de SCRATCH en ligne
 
 ## Protocoles et standards
 
