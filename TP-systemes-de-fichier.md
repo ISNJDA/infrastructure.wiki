@@ -14,16 +14,12 @@ Il existe deux types de fichiers :
 L'écriture dans un fichier se fait avec la fonction open() en mode écriture :
 
 ```python
-# script lecture.py
-
 NomFichier = 'test.txt'
 # création et ouverture du fichier test.txt en mode write 'w' (écriture)
 # si le fichier test.txt existe déjà, il est écrasé
 Fichier = open(NomFichier,'w')      # instanciation de l'objet Fichier de la classe file
-
 # écriture dans le fichier avec la méthode write()
 Fichier.write('Bonjour à tous !')
-
 # fermeture du fichier avec la méthode close()
 Fichier.close()
 ```
