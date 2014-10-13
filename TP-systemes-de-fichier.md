@@ -11,8 +11,6 @@ Il existe deux types de fichiers :
 * Les fichiers binaires : l'information est stockée en binaire (une suite d'octets dont la valeur est comprise entre 0x00 et 0xFF).
 
 ## Ecriture dans un fichier
-Le mode write
-
 L'écriture dans un fichier se fait avec la fonction open() en mode écriture :
 
 ```python
