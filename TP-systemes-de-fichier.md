@@ -172,7 +172,7 @@ $ python
 ('/home/pi/Musique', '')
 ```
 
-Il faut donc faire attention à ne pas laisser de séparateur à la fin. On pourra utiliser **realpath()** ou **abspath()** avant tout appel à une autre fonction de chemins, afin de s’assurer que les chemins sont au bon format :
+Il faut donc faire attention à ne pas laisser de séparateur à la fin. On peut utiliser **realpath()** ou **abspath()** avant tout appel à une autre fonction de chemins, afin de s’assurer que les chemins sont au bon format :
 ```shell
 >>> import os
 >>> path = '/home/pi/Musique/'
@@ -234,4 +234,6 @@ False
 ```
 
 
-Contenu adapté de : http://fsincere.free.fr/isn/python/cours_python_fichier.php
+Contenu adapté de : 
+* http://fsincere.free.fr/isn/python/cours_python_fichier.php
+* http://fr.wikibooks.org/wiki/Apprendre_%C3%A0_programmer_avec_Python/Les_fichiers
