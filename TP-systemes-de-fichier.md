@@ -103,7 +103,7 @@ Il existe deux types de chemins :
 
 * les chemins relatifs : le chemin est donné à partir d’un dossier spécifique, qui est considéré, en quelque sorte, comme une nouvelle racine. Par exemple
 ```
-musique/son.mp3
+Musique/son.mp3
 ```
 est un chemin relatif et n’a de sens que si l’on précise le dossier courant, en l'occurrence **/home/julie**.
 
@@ -120,117 +120,118 @@ Pour fixer les idées, imaginons que je me trouve dans le dossier **/home/julie/
 
 
 ## Manipulation des noms chemins
-En Python, les chemins sont tout simplement des objets de type str. Il est donc possible de les manipuler avec les opérations classiques des chaines, bien que cela ne soit pas toujours conseiller (par exemple, pour coller deux chemins, il vaut mieux utiliser join() que l’opérateur +). Toutes les fonctions de base pour manipuler les noms de chemin se trouvent dans le module os.path.
-```python
-os.path.abspath(path)
-```
-Retourne le chemin absolu du chemin relatif path donné en argument.
-
-Il permet aussi de simplifier les éventuelles répétitions de séparateurs.
+En Python, les chemins sont tout simplement des objets de type chaîne de caractères. Il est donc possible de les manipuler avec les opérations classiques des chaînes, bien que cela ne soit pas toujours conseillé (par exemple, pour coller deux chemins, il vaut mieux utiliser join() que l’opérateur +). Toutes les fonctions de base pour manipuler les noms de chemin se trouvent dans le module os.path.
 
 ```python
-os.path.realpath(path)
+os.path.abspath(path) # -> Retourne le chemin absolu du chemin relatif path donné en argument. Il permet aussi de simplifier les éventuelles répétitions de séparateurs.
+
+os.path.realpath(path) #  -> Retourne le chemin path en remplaçant les liens symboliques par les vrais chemins, et en éliminant les séparateurs excédentaires.
+
+os.path.split(path) # -> Sépare path en deux parties à l’endroit du dernier séparateur : la deuxième partie contient le fichier ou le dossier final, et la première contient tout le reste (c’est à dire le chemin pour y accéder).
+
+os.path.basename(path) # -> Retourne le dernier élément du chemin. Cela revient à appeler :func:~os.path.split et à récupérer le deuxième élément du tuple.
+
+os.path.dirname(path) # -> Retourne le chemin pour accéder au dernier élément. Cela revient à appeler :func:~os.path.split et à récupérer le premier élément du tuple.
+
+os.path.expanduser(path) # -> Si path est ~ ou ~user, retourne le chemin permettant d’accéder au dossier personnel de l’utilisateur.
+
+os.path.join(path1[, path2[, ...]]) # -> Permet de concaténer plusieurs chemins.
 ```
-Retourne le chemin path en remplaçant les liens symboliques par les vrais chemins, et en éliminant les séparateurs excédentaires.
-
-```python
-os.path.split(path)
-```
-Sépare path en deux parties à l’endroit du dernier séparateur : la deuxième partie contient le fichier ou le dossier final, et la première contient tout le reste (c’est à dire le chemin pour y accéder).
-
-Type retourné:	2-tuple of strings
-```python
-os.path.basename(path)
-```
-Retourne le dernier élément du chemin. Cela revient à appeler :func:~os.path.split et à récupérer le deuxième élément du tuple.
-
-os.path.dirname(path)
-Retourne le chemin pour accéder au dernier élément. Cela revient à appeler :func:~os.path.split et à récupérer le premier élément du tuple.
-
-os.path.expanduser(path)
-Si path est ~ ou ~user, retourne le chemin permettant d’accéder au dossier personnel de l’utilisateur.
-
-os.path.join(path1[, path2[, ...]])
-Permet de concaténer plusieurs chemins.
 
 :warning: Toutes ces fonctions retournent une valeur même si le chemin donné en argument n’existe pas. Il peut donc être nécessaire de tester leur existence avec les fonctions que nous verrons plus bas.
 
-Voici quelques exemples de manipulations de noms de chemin :
+Voici quelques exemples de manipulations de noms de chemin, en utilisant l’interpréteur de script python sur un Raspberry Pi (utilisateur **pi**).
 
->>> path = '/home/harold/Musique'
->>> os.path.split(path)
-('/home/harold', 'Musique')
->>> os.path.join(path, 'Classique')
-'/home/harold/Musique/Classique'
->>> os.path.expanduser('~')
-'/home/harold'
->>> os.path.abspath('.')
-'/mnt/data/Documents/Projets/Enseignements/Python'
->>> os.path.realpath('/mnt//dev/')
+```
+$ cd ~
+$ mkdir Musique
+$ python
+>>> import os
+>>>  path = '/home/pi/Musique'
+>>>  os.path.split(path) 
+('/home/pi', 'Musique')
+>>>  os.path.join(path, 'Classique')
+'/home/pi/Musique/Classique'
+>>>  os.path.expanduser('~')
+'/home/pi'
+>>>  os.path.abspath('.')
+'/home/pi/Musique'
+>>>  os.path.realpath('/mnt//dev/')
 '/mnt/dev'
->>> os.path.dirname(path)
-'/home/harold'
+>>>  os.path.dirname(path)
+'/home/pi'
 >>> os.path.basename(path)
 'Musique'
-Warning Observez le code suivant :
->>> path = '/home/harold/Musique/'
->>> os.path.split(path)
-('/home/harold/Musique', '')
-Il faut donc faire attention à ne pas laisser de séparateur à la fin. On pourra utiliser realpath() ou abspath() avant tout appel à une autre fonction de chemins, afin de s’assurer que les chemins sont au bon format :
->>> path = '/home/harold/Musique/'
+```
+
+:Warning: Observez le code suivant :
+```shell
+>>> import os
+>>> path = '/home/pi/Musique/'
+>>> os.path.split(path) # 
+('/home/pi/Musique', '')
+```
+
+Il faut donc faire attention à ne pas laisser de séparateur à la fin. On pourra utiliser **realpath()** ou **abspath()** avant tout appel à une autre fonction de chemins, afin de s’assurer que les chemins sont au bon format :
+```shell
+>>> import os
+>>> path = '/home/pi/Musique/'
 >>> os.path.split(os.path.abspath(path))
-('/home/harold', 'Musique')
+('/home/pi', 'Musique')
+```
 
 ## Lister les fichiers et les dossiers
-Le module os contient une fonction qui permet de lister simplement les éléments d’un dossier.
+Le module **os** contient une fonction qui permet de lister simplement les éléments d’un dossier.
 
-os.listdir(path)
-Liste tous les dossiers et fichiers qui se trouvent dans path. Les dossiers . et .. sont automatiquement retirés.
+```python
+os.listdir(path) # -> Liste tous les dossiers et fichiers qui se trouvent dans path. Les dossiers . et .. sont automatiquement retirés.
+```
 
-Toutefois, pour un usage plus compliqué, on préfera le module glob, qui contient deux fonctions uniquement. Les fonctions de ce module permettent de lister tous les fichiers dont les noms correspondent au motif donné en argument. Le motif peut contenir certains caractères spéciaux :
+Toutefois, pour un usage plus compliqué, on préfera le module **glob**, qui contient deux fonctions uniquement. Les fonctions de ce module permettent de lister tous les fichiers dont les noms correspondent au motif donné en argument. Le motif peut contenir certains caractères spéciaux :
+* * remplace n’importe quelle séquence de caractères.
+* ? remplace un caractère.
+* [] symbolise n’importe quel caractère indiqué dans les crochets.
 
-* remplace n’importe quelle séquence de caractères.
-? remplace un caractère.
-[] symbolise n’importe quel caractère indiqué dans les crochets.
-glob.glob(pathname)
-Liste tous les dossiers et fichiers dont le motif du nom correspond à pathname.
-
-glob.iglob(pathname)
-Fonctionne de même que glob() mais retourne un itérateur. Cette fonction est donc préférable.
+```python
+glob.glob(pathname) # -> Liste tous les dossiers et fichiers dont le motif du nom correspond à pathname.
+glob.iglob(pathname) # -> Fonctionne de même que glob() mais retourne un itérateur. Cette fonction est donc préférable.
+```
 
 L’exemple qui suit est tiré de la documentation Python. Il suppose que vous ayez un dossier qui contient au moins les fichiers suivants : 1.gif, 2.txt et card.gif.
 
->>> import glob
->>> glob.glob('./[0-9].*')
+```shell
+$ python
+> import glob
+> glob.glob('./[0-9].*')
 ['./1.gif', './2.txt']
->>> glob.glob('*.gif')
+> glob.glob('*.gif')
 ['1.gif', 'card.gif']
->>> glob.glob('?.gif')
+> glob.glob('?.gif')
 ['1.gif']
+```
+
 4.2.4. Tests sur les fichiers et les dossiers
 Les tests de base sur les dossiers et fichiers se font tous à partir de fonctions du module os.path.
 
-os.path.exists(path)
-Permet de vérifier si path est un chemin réel.
+```python
+os.path.exists(path)  # -> Permet de vérifier si path est un chemin réel.
+os.path.isabs(path) # -> Teste si path est un chemin absolu.
+os.path.isdir(path) # -> Teste si path pointe vers un dossier.
+os.path.isfile(path) # ->Teste si path pointe vers un fichier.
+```
 
-os.path.isabs(path)
-Teste si path est un chemin absolu.
-
-os.path.isdir(path)
-Teste si path pointe vers un dossier.
-
-os.path.isfile(path)
-Teste si path pointe vers un fichier.
 
 Voici quelques exemples :
-
+```shell
+$ python
+>>> import os
 >>> os.path.exists(path)
 True
 >>> os.path.isabs(path)
 True
 >>> os.path.isfile(path)
 False
-
+```
 
 
 Contenu adapté de : http://fsincere.free.fr/isn/python/cours_python_fichier.php
