@@ -25,9 +25,8 @@ Fichier.close()
 ```
 Le fichier test.txt est créé dans le répertoire courant; sous Windows c'est normalement le répertoire C:/PythonXX, mais on peut aussi choisir un emplacement quelconque en spécifiant le chemin absolu, par exemple :
 ```python
-NomFichier = 'F:/Mon dossier/test.txt')
+NomFichier = 'F:/Mon dossier/test.txt'
 ```
-
 Vous pouvez vérifier son contenu en l'ouvrant avec un éditeur de texte (ou même avec un logiciel de traitement de texte).
 
 ## Lecture dans un fichier
