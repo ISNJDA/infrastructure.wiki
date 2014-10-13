@@ -206,22 +206,22 @@ $ python
 ['1.gif']
 ```
 
-4.2.4. Tests sur les fichiers et les dossiers
-Les tests de base sur les dossiers et fichiers se font tous à partir de fonctions du module os.path.
+# Tests sur les fichiers et les dossiers
+Les tests de base sur les dossiers et fichiers se font tous à partir de fonctions du module **os.path**.
 
 ```python
-os.path.exists(path)  # -> Permet de vérifier si path est un chemin réel.
+os.path.exists(path)  # -> Permet de vérifier si path est un chemin qui existe bien.
 os.path.isabs(path) # -> Teste si path est un chemin absolu.
 os.path.isdir(path) # -> Teste si path pointe vers un dossier.
 os.path.isfile(path) # ->Teste si path pointe vers un fichier.
 ```
 
-
 Voici quelques exemples :
 ```shell
 $ python
 >>> import os
->>> os.path.exists(path)
+>>> path = '/home/pi'
+>>> os.path.exists(path )
 True
 >>> os.path.isabs(path)
 True
