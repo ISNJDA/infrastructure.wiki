@@ -27,7 +27,10 @@ Fichier.write('Bonjour à tous !')
 # fermeture du fichier avec la méthode close()
 Fichier.close()
 ```
-Le fichier test.txt est créé dans le répertoire courant (sous Windows c'est normalement le répertoire C:/PythonXX, mais on peut aussi choisir un emplacement quelconque en spécifiant le chemin absolu, par exemple NomFichier = 'F:/Mon dossier/test.txt').
+Le fichier test.txt est créé dans le répertoire courant; sous Windows c'est normalement le répertoire C:/PythonXX, mais on peut aussi choisir un emplacement quelconque en spécifiant le chemin absolu, par exemple :
+```python
+NomFichier = 'F:/Mon dossier/test.txt')
+```
 
 Vous pouvez vérifier son contenu en l'ouvrant avec un éditeur de texte (ou même avec un logiciel de traitement de texte).
 
@@ -73,14 +76,14 @@ b'426f6e6a6f757220e020746f757320210d0a556e65206465757869e86d65206c69676e652e0d0a
 La taille du fichier est 69 octets avec le codage cp1252 (sous Windows) et 65 octets avec le codage UTF-8 (sous Linux).
 ```
 
-Avec la lecture en mode texte 'r', on peut obtenir 63 octets avec le codage cp1252 (sous Windows) et 65 octets avec le codage UTF-8 (sous Linux) !
+Avec la lecture en mode texte 'r', on peut obtenir 63 octets avec le codage *cp1252* (sous Windows) et 65 octets avec le codage *UTF-8* (sous Linux) !
 
-Pourquoi ce décalage ?
+**Pourquoi ce décalage ?**
 Car sous Windows, un saut de ligne est codé sur 2 octets (0x0D 0x0A) et le caractère spécial d'une chaîne \n sur un seul octet ! Sous Linux, c'est plus simple avec un saut de ligne codé sur un seul octet (0x0A).
 
 En définitive :
-63 + 2 (2 caractères accentués à et è) = 65
-63 + 6 (6 sauts de ligne) = 69
+* 63 + 2 (2 caractères accentués à et è) = 65
+* 63 + 6 (6 sauts de ligne) = 69
 
 # Navigation entre fichiers et dossiers
 
@@ -93,7 +96,7 @@ Un chemin (PATH) est une suite de dossiers qui représente un endroit unique sur
 C:\Python31\python.exe
 ```
 Ces deux chemins sont différents, car Windows et Linux utilisent un caractère séparateur différent pour séparer les noms de dossiers ( / pour Linux et \ pour Windows ).
-Heureusement, Python utilise indifféremment les deux caractères ce qui permet a nos programmes de fonctionner partout sans changer le code.
+Heureusement, Python utilise indifféremment les deux caractères ce qui permet à nos programmes de fonctionner partout sans changer le code.
 
 Il existe deux types de chemins :
 
