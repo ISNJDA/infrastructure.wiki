@@ -9,7 +9,7 @@ Il existe de nombreux standards de métadonnées, en fait pratiquement chaque ty
 
 Heureusement il existe des bibliothèques Python (non standards) pour extraire automatiquement les métadonnées d'un fichier.
 
-Une bibliothèque intitulée **Hachoir** fournit un package **hachoir-metadata** qui permet d'extraire facilement les métadonnées d'un grand nombre de fichiers.
+Une bibliothèque intitulée **Hachoir** (https://bitbucket.org/haypo/hachoir/wiki/Home) fournit un package **hachoir-metadata** qui permet d'extraire facilement les métadonnées d'un grand nombre de fichiers.
 
 Comme **Hachoir** n'est pas standard, il est nécessaire d'installer le package
 
@@ -26,19 +26,31 @@ from hachoir_core.tools import makePrintable
 from hachoir_core.i18n import getTerminalCharset
 from hachoir_metadata import extractMetadata
 
-filename = '/home/pi/exemple/photo.jpg'
+filename = '/home/pi/IMG_2601.JPG'
 parser = createParser(unicodeFilename(filename), filename)
-
-text = metadata.exportPlaintext()
 metadata = extractMetadata(parser)
+text = metadata.exportPlaintext()
 for line in text:
     print makePrintable(line, getTerminalCharset())
 ```
 
-Ce script imprime alors : 
+Ce script imprime alors par exemple : 
 
-[u'Metadata:', u'- Image width: 600 pixels', u'- Image height: 449 pixels', u'- Bits/pixel: 24', u'- Pixel format: YCbCr', u'- Compression rate: 36.4x', u'- Compression: JPEG (Baseline)', u'- Comment: JPEG quality: 75%', u'- Format version: JFIF 1.01', u'- MIME type: image/jpeg', u'- Endianness: Big endian']
+```
+Metadata:
+- Image width: 600 pixels
+- Image height: 449 pixels
+- Bits/pixel: 24
+- Pixel format: YCbCr
+- Compression rate: 36.4x
+- Compression: JPEG (Baseline)
+- Comment: JPEG quality: 75%
+- Format version: JFIF 1.01
+- MIME type: image/jpeg
+- Endianness: Big endian
+```
 
+Le code est un peu compliqué mais il gère les noms de fichier au format UNICODE (un jeu de caractères universel qui couvre tous les signes connus, du mandarin au katakana en passant par l'alphabet latin, grec et arabe).
 
 # Types MIME
 
