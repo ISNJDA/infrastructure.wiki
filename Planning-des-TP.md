@@ -6,6 +6,8 @@
      * Une surface type canevas, avec gestion des déplacements du curseur de la souris
      * Un champ texte, qui mis a jour, déclenche un calcul
      * Créer un Layout, qu'est ce qu'un LAYOUT ?
+
+## Les systemes de fichiers, les types MIME, DBUS
 * Interaction avec le système de fichier local
   * Lire le contenu d'un répertoire
   * Détecter le contenu d'un fichier (contenu MIME par exemple)
