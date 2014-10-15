@@ -7,7 +7,22 @@ Certains fichiers contiennent déjà des métadonnées, qui sont en général aj
 
 Il existe de nombreux standards de métadonnées, en fait pratiquement chaque type de fichier définit ses propres informations, exprimées dans des unités différentes, dans un format différent.
 
-Heureusement il existe des bibliothèques Python pour extraire automatiquement les métadonnées d'un fichier.
+Heureusement il existe des bibliothèques Python (non standards) pour extraire automatiquement les métadonnées d'un fichier.
+
+Une bibliothèque intitulée **Hachoir** fournit un package **hachoir-metadata** qui permet d'extraire facilement les métadonnées d'un grand nombre de fichiers.
+
+Comme **Hachoir** n'est pas standard, il est nécessaire d'installer le package
+
+```shell
+sudo apt-get install python-hachoir-metadata # Pour installer sur debian / ubuntu
+```
+
+Ensuite, il est possible d'appeler la bibliothèque ainsi :
+
+```python
+
+
+```
 
 # Types MIME
 
@@ -19,11 +34,19 @@ Quelques exemples de types MIME :
 * video/mp4 : vidéo MP4
 * image/jpeg : JPEG image JFIF
 
-Un type MIME est composé d'au moins deux parties : un type et un sous-type et d'un ou plusieurs autres champs au besoin. Par exemple, les sous-types du type *text* ont un champ optionnel **charset** indiquant le codage des caractères ; ou encore, les sous-types du type **multipart** définissent une option **boundary** entre les parties.
-Les types et les sous-types qui commencent par « x- » ne sont pas standards ;
+Un type MIME est composé d'au moins deux parties : un type et un sous-type et d'un ou plusieurs autres champs au besoin. Par exemple, les sous-types du type *text* ont un champ optionnel **charset** indiquant le codage des caractères.
 
+Il existe aussi une bibliothèque Python standard intitulée **mimetypes** (https://docs.python.org/3.2/library/mimetypes.html) pour déterminer le type MIME d'un fichier.
 
+```python
+import mimetypes
 
-## References
+mimetypes.init()  # Initialise la bibliothèque, nécessaire avant le premier appel 
+mimetypes.guess_type("/home/pi/monScript.py") # -> retourne  ('text/x-python', None)
+mimetypes.guess_type("http://docs.python.org/3.2/_static/py.png") # -> retourne  ('image/png', None)
+mimetypes.guess_type("http://google.com/index.html") # -> retourne  ('text/html', None)
+```
+
+## Références
 
 * http://fr.wikipedia.org/wiki/Type_MIME
