@@ -14,15 +14,31 @@ Une bibliothèque intitulée **Hachoir** fournit un package **hachoir-metadata**
 Comme **Hachoir** n'est pas standard, il est nécessaire d'installer le package
 
 ```shell
-sudo apt-get install python-hachoir-metadata # Pour installer sur debian / ubuntu
+sudo apt-get install python-hachoir-metadata python-hachoir-parser python-hachoir-core # Pour installer sur debian / ubuntu
 ```
 
-Ensuite, il est possible d'appeler la bibliothèque ainsi :
+Ensuite, il est possible d'appeler la bibliothèque ainsi pour extraire les métadonnées d'une photo au format JPG :
 
 ```python
+from hachoir_parser import createParser
+from hachoir_core.cmd_line import unicodeFilename
+from hachoir_core.tools import makePrintable
+from hachoir_core.i18n import getTerminalCharset
+from hachoir_metadata import extractMetadata
 
+filename = '/home/pi/exemple/photo.jpg'
+parser = createParser(unicodeFilename(filename), filename)
 
+text = metadata.exportPlaintext()
+metadata = extractMetadata(parser)
+for line in text:
+    print makePrintable(line, getTerminalCharset())
 ```
+
+Ce script imprime alors : 
+
+[u'Metadata:', u'- Image width: 600 pixels', u'- Image height: 449 pixels', u'- Bits/pixel: 24', u'- Pixel format: YCbCr', u'- Compression rate: 36.4x', u'- Compression: JPEG (Baseline)', u'- Comment: JPEG quality: 75%', u'- Format version: JFIF 1.01', u'- MIME type: image/jpeg', u'- Endianness: Big endian']
+
 
 # Types MIME
 
