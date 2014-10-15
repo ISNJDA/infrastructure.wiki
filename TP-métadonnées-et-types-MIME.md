@@ -1,0 +1,29 @@
+# Introduction sur les métadonnées
+
+Une métadonnée est une donnée qui en décrit une autre. Un exemple type est d'associer à une donnée la date à laquelle elle a été produite ou enregistrée, ou à une photo les coordonnées GPS du lieu où elle a été prise.
+Pour lire un fichier binaire correctement, il est parfois nécessaire d'obtenir des métadonnées à propos de ce fichier. Par exemple, pour lire un fichier sonore correctement, il faut d'abord connaitre sa fréquence d’échantillonnage, obtenir ces métadonnées est donc essentiel.
+
+Certains fichiers contiennent déjà des métadonnées, qui sont en général ajoutées par l'appareil d'acquisition. Par exemple un appareil photo ou un smartphone ajoute automatiquement la date, l'heure, la position GPS, mais aussi d'autres informations qui peuvent être utiles pour retraiter l'image plus tard.
+
+Il existe de nombreux standards de métadonnées, en fait pratiquement chaque type de fichier définit ses propres informations, exprimées dans des unités différentes, dans un format différent.
+
+Heureusement il existe des bibliothèques Python pour extraire automatiquement les métadonnées d'un fichier.
+
+# Types MIME
+
+Un type MIME est une forme de métadonnée très simple qui décrit le format d'un fichier.
+Sur le World Wide Web, il est aussi important de savoir quel est le type d'un fichier *avant* de le télécharger (par exemple il est inutile de télécharger une vidéo volumineuse si le terminal est incapable de jouer ce format vidéo).
+
+Quelques exemples de types MIME :
+* text/html : HTML
+* video/mp4 : vidéo MP4
+* image/jpeg : JPEG image JFIF
+
+Un type MIME est composé d'au moins deux parties : un type et un sous-type et d'un ou plusieurs autres champs au besoin. Par exemple, les sous-types du type *text* ont un champ optionnel **charset** indiquant le codage des caractères ; ou encore, les sous-types du type **multipart** définissent une option **boundary** entre les parties.
+Les types et les sous-types qui commencent par « x- » ne sont pas standards ;
+
+
+
+## References
+
+* http://fr.wikipedia.org/wiki/Type_MIME
