@@ -87,7 +87,7 @@ Un fichier (FILE) contient des informations (sons, vidéo, texte) — et un doss
 
 Un chemin (PATH) est une suite de dossiers qui représente un endroit unique sur le système de fichiers, exemples :
 ```
-/home/julie/musique/son.mp3
+/home/julie/Musique/son.mp3
 C:\Python31\python.exe
 ```
 Ces deux chemins sont différents, car Windows et Linux utilisent un caractère séparateur différent pour séparer les noms de dossiers ( / pour Linux et \ pour Windows ).
@@ -112,7 +112,7 @@ Dans un système de fichiers, il est existe toujours deux dossiers qui permetten
 * **.** (point) désigne le répertoire courant.
 * **..** (double point) désigne le répertoire parent.
 
-Pour fixer les idées, imaginons que je me trouve dans le dossier **/home/julie/musique**. Alors **..** sera équivalent au dossier **/home/julie** et . désignera **/home/julie/musique**.
+Pour fixer les idées, imaginons que je me trouve dans le dossier **/home/julie/Musique**. Alors **..** sera équivalent au dossier **/home/julie** et . désignera **/home/julie/Musique**.
 
 
 ## Manipulation des noms chemins
@@ -160,7 +160,7 @@ $ python
 'Musique'
 ```
 
-:Warning: Observez le code suivant :
+:warning: Observez le code suivant :
 ```shell
 >>> import os
 >>> path = '/home/pi/Musique/'
