@@ -121,7 +121,7 @@ for enfant in mandelaObjet['enfants']:
 ```
 On appelle le package **yaml** au lieu du package **json** et la fonction **load()** - mais le code python affichant les données reste le même.
 
-Si la bibliotheque YAML n'est pas presente, il peut etre necessaire de l'installer avec :
+:warning: Si la bibliothèque YAML n'est pas présente, il peut être nécessaire de l'installer avec :
 
 ```shell
 sudo apt-get install python3-yaml
