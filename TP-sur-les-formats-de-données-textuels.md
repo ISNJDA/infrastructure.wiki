@@ -71,3 +71,62 @@ for enfant in mandelaObjet['enfants']:
     print("  - "+enfant['prenom'] + " "+ enfant['nom'].upper() 
        + " (" +enfant['dateDeNaissance']+")") 
 ```
+
+
+# YAML
+
+YAML est un autre format de données textuel, similaire à JSON mais plus compact simple à lire. Par contre, contrairement a JSON qui peut être exploité directement par un navigateur Web (car JSON est en fait du JavaScript simplifié), YAML demande d'utiliser des fonctions spécifiques.
+
+Pour reprendre notre exemple précédent, en YAML notre personne exemple ressemblerait à :
+
+```yaml
+nom : mandela
+prenom : nelson
+dateDeNaissance : 18-07-1918
+enfants:
+   - nom : Mandela
+     prenom : Madiba Thembekile
+     dateDeNaissance : 23-02-1945
+   - nom : Mandela
+     prenom : Makgatho
+     dateDeNaissance : 26-06-1950
+```
+
+et le script Python affichant ces donnees serait :
+
+```python
+import yaml
+
+mandelaYaml = """
+nom : mandela
+prenom : nelson
+dateDeNaissance : 18-07-1918
+enfants:
+   - nom : Mandela
+     prenom : Madiba Thembekile
+     dateDeNaissance : 23-02-1945
+   - nom : Mandela
+     prenom : Makgatho
+     dateDeNaissance : 26-06-1950
+"""
+
+mandelaObjet = yaml.load(mandelaYaml)
+
+print(mandelaObjet['prenom'] + " "+ mandelaObjet['nom'].upper() 
+    + " (" +mandelaObjet['dateDeNaissance']+")")
+
+for enfant in mandelaObjet['enfants']:
+    print("  - "+enfant['prenom'] + " "+ enfant['nom'].upper() 
+       + " (" +enfant['dateDeNaissance']+")")
+```
+On appelle le package **yaml** au lieu du package **json** et la fonction **load()** - mais le code python affichant les données reste le même.
+
+Si la bibliotheque YAML n'est pas presente, il peut etre necessaire de l'installer avec :
+
+```shell
+sudo apt-get install python3-yaml
+```
+
+# Conclusion
+
+Le JSON et le YAML sont deux formats de données textuels très répandus à la fois sur Internet et dans le monde de la programmation.
