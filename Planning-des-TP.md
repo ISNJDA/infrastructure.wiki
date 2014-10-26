@@ -17,14 +17,24 @@
   * Invoquer une application programmatiquement par DBUS / Python
   * Commander la lecture d'un média ou d'une playlist programmatiquement (DBUS + GStreamer pour lire une vidéo, arrêter la lecture, passer au média suivant)
 
-# Travaux pratiques pour l'apprentissage de SyncThing
+## Les formats de donnees textuels
 
-* Installation de Syncthing
-  * Installer SyncThing sur un systeme Windows / Linux / Android
+* JSON et YAML
+* Sérialisation et Désérialisation en Python.
+* Conversion de structures de données en Python vers JSON/YAML et vice-versa.
+
+## Les appels HTTP en Python
+
+* Télécharger des images et des pages en HTML.
+* Faire des appels de procedure distants par HTTP avec REST.
+# Travaux pratiques pour l'apprentissage de Pulse (ex. SyncThing)
+
+* Installation de Pulse (ex. SyncThing)
+  * Installer Pulse (https://ind.ie/pulse/) sur un systeme Windows / Linux / Android
   * Configurer un Node via l'interface de configuration web
   * Rejoindre un Node
-* Integration Python / SyncThing
-  * Générer / Mettre a jour une configuration SyncThing
+* Integration Python / Pulse par HTTP
+  * Générer / Mettre a jour une configuration Pulse
   * Demarrer / Arreter la synchronisation
   * Détecter si un fichier est complètement synchronisé / prêt à être lu par exemple.
 
