@@ -1,7 +1,31 @@
+# Introduction
+
+Un fichier stocke des informations sur un support physique (disque dur, clé USB, CD, DVD, carte mémoire SD...). Pour fonctionner, un ordinateur a en général besoin d'accéder à un grand nombre de fichiers.
+
+Si vous avez déjà ouvert **l'explorateur de fichiers** sous Windows ou Linux, vous êtes sûrement déjà familier avec le concept de **dossier** et de **fichier**. Un **fichier** contient des données, un **dossier** rassemble plusieurs fichiers, ou contient des sous-dossiers.
+
+## Naviguer dans un système de fichiers par ligne de commande
+
+En ouvrant une ligne de commande (terminal Linux), vous pouvez utiliser :
+* la commande **cd** pour vous déplacer entre les dossiers.
+* la commande **more** pour consulter le contenu d'un fichier texte.
+* la commande **ls** pour afficher la liste des fichiers contenus dans le dossier courant.
+* la commande **pwd** pour afficher le chemin du dossier courant.
+
+Vous pouvez vous exercer en tapant les commandes suivantes :
+```shell
+cd /
+ls
+cd ~
+pwd
+ls
+cd ..
+pwd
+```
+
 # Les Fichiers
 
-Un fichier stocke des informations sur un support physique (disque dur, clé USB, CD, DVD, carte mémoire SD...).
-
+Il est important de comprendre comment un système de fichier est organisé et comment accéder aux fichiers en Python.
 Ouvrir un fichier consiste à le charger dans la mémoire vive (RAM) de l'ordinateur (c'est une mémoire volatile : elle s'efface quand on éteint l'ordinateur).
 Enregistrer un fichier consiste à l'écrire sur un support physique de stockage (l'information est alors conservée de manière permanente).
 
@@ -23,7 +47,7 @@ Fichier.write('Bonjour à tous !')
 # fermeture du fichier avec la méthode close()
 Fichier.close()
 ```
-Le fichier test.txt est créé dans le répertoire courant; sous Windows c'est normalement le répertoire C:/PythonXX, mais on peut aussi choisir un emplacement quelconque en spécifiant le chemin absolu, par exemple :
+Le fichier test.txt est créé dans le dossier courant; sous Windows c'est normalement le dossier C:/PythonXX, mais on peut aussi choisir un emplacement quelconque en spécifiant le chemin absolu, par exemple :
 ```python
 NomFichier = 'F:/Mon dossier/test.txt'
 ```
@@ -73,17 +97,10 @@ La taille du fichier est 69 octets avec le codage cp1252 (sous Windows) et 65 oc
 
 Avec la lecture en mode texte 'r', on peut obtenir 63 octets avec le codage *cp1252* (sous Windows) et 65 octets avec le codage *UTF-8* (sous Linux) !
 
-**Pourquoi ce décalage ?**
-Car sous Windows, un saut de ligne est codé sur 2 octets (0x0D 0x0A) et le caractère spécial d'une chaîne \n sur un seul octet ! Sous Linux, c'est plus simple avec un saut de ligne codé sur un seul octet (0x0A).
-
-En définitive :
-* 63 + 2 (2 caractères accentués à et è) = 65
-* 63 + 6 (6 sauts de ligne) = 69
-
 # Navigation entre fichiers et dossiers
 
-Un ordinateur stocke les données sur un système de fichiers - Ce système de fichiers est organisé en arborescence de dossiers (ou répertoire).
-Un fichier (FILE) contient des informations (sons, vidéo, texte) — et un dossier (ou répertoire, FOLDER) — qui contient d’autres dossiers ou des fichiers.
+Un ordinateur stocke les données sur un système de fichiers - Ce système de fichiers est organisé en arborescence de dossiers.
+Un fichier (FILE) contient des informations (sons, vidéo, texte) — et un dossier (FOLDER) — qui contient d’autres dossiers ou des fichiers.
 
 Un chemin (PATH) est une suite de dossiers qui représente un endroit unique sur le système de fichiers, exemples :
 ```
@@ -109,10 +126,10 @@ Il est facile de distinguer les chemins relatifs et absolus : un chemin absolu c
 
 Dans un système de fichiers, il est existe toujours deux dossiers qui permettent de se déplacer dans l'arborescence :
 
-* **.** (point) désigne le répertoire courant.
-* **..** (double point) désigne le répertoire parent.
+* **.** (point) désigne le dossier courant.
+* **..** (double point) désigne le dossier parent.
 
-Pour fixer les idées, imaginons que je me trouve dans le dossier **/home/julie/Musique**. Alors **..** sera équivalent au dossier **/home/julie** et . désignera **/home/julie/Musique**.
+Pour fixer les idées, imaginons que je me trouve dans le dossier **/home/julie/Musique**. Alors "**..**" sera équivalent au dossier **/home/julie** et "**.**" désignera **/home/julie/Musique**.
 
 
 ## Manipulation des noms chemins
