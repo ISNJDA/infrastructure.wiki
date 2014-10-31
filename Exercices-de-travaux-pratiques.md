@@ -10,6 +10,19 @@ Le but des exercices travaux pratiques consiste à préparer les composants de l
 
 Au cours de ces exercices nous allons donc construire un prototype complet.
 
+# Preparation
+
+Vous devez vous assurer que les bibliotheques suivantes sont disponibles sur votre environnement Python :+1: 
+* PyUnit - un framework de test unitaire, que vous allez utiliser pour valider vos exercices.
+* Hachoir - la bibliotheque de metadonnees multimedia
+* DBus - la bibliotheque de communication avec les applications Linux
+
+Sous Debian / Ubuntu / Raspbian, vous pouvez executer les commandes suivantes :
+
+```shell
+sudo apt-get install python-unit python-hachoir-core python-hachoir-metadata python-hachoir-parser python-dbus
+```
+
 # Exercices sur les systèmes de fichiers
 
 ## Liste des fichiers dans un dossier
