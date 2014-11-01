@@ -50,6 +50,25 @@ Metadata:
 
 Le code est un peu compliqué mais il gère les noms de fichier au format UNICODE (un jeu de caractères universel qui couvre tous les signes connus, du mandarin au katakana en passant par l'alphabet latin, grec et arabe).
 
+## Accéder aux attributs des métadonnées Hachoir
+
+Il est possible d’accéder individuellement aux attributs de métadonnées d'un fichier.
+
+```python
+filename = 'medias/photos/raspberrypi.jpg'
+metadata = extractMetadata(createParser(unicodeFilename(filename), filename))
+print metadata.getValues("width") # Pour accéder a la largeur d'une image exprimée en pixels
+print metadata.getValues("comment") # Pour accéder aux commentaires stockés dans l'image
+
+filename = 'medias/sons/hibou.mp3'
+metadata = extractMetadata(createParser(unicodeFilename(filename), filename))
+print (metadata.getValues("duration")) # Pour accéder a la durée d'une vidéo. 
+                                  # Attention, cette méthode retourne un objet timedelta 
+                                  # https://docs.python.org/2/library/datetime.html#datetime.timedelta
+delta = metadata.getValues("duration")
+print "Durée : "+str(delta.seconds)+" secondes"
+```
+
 # Types MIME
 
 Un type MIME est une forme de métadonnée très simple qui décrit le format d'un fichier.
