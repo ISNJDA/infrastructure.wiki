@@ -29,9 +29,7 @@ from hachoir_metadata import extractMetadata
 filename = '/home/pi/IMG_2601.JPG'
 parser = createParser(unicodeFilename(filename), filename)
 metadata = extractMetadata(parser)
-text = metadata.exportPlaintext()
-for line in text:
-    print makePrintable(line, getTerminalCharset())
+print metadata
 ```
 
 Ce script imprime alors par exemple : 
