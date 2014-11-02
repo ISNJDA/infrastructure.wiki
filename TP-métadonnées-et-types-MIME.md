@@ -50,11 +50,17 @@ Metadata:
 
 Le code est un peu compliqué mais il gère les noms de fichier au format UNICODE (un jeu de caractères universel qui couvre tous les signes connus, du mandarin au katakana en passant par l'alphabet latin, grec et arabe).
 
-## Accéder aux attributs des métadonnées Hachoir
+## Accéder aux attributs des métadonnées Hachoir individuellement
 
-Il est possible d’accéder individuellement aux attributs de métadonnées d'un fichier.
+Il est possible d’accéder individuellement aux attributs de métadonnées d'un fichier, en les demandant par nom, comme dans l'exemple suivant :
 
 ```python
+from hachoir_parser import createParser
+from hachoir_core.cmd_line import unicodeFilename
+from hachoir_core.tools import makePrintable
+from hachoir_core.i18n import getTerminalCharset
+from hachoir_metadata import extractMetadata
+
 filename = 'medias/photos/raspberrypi.jpg'
 metadata = extractMetadata(createParser(unicodeFilename(filename), filename))
 print metadata.getValues("width") # Pour accéder a la largeur d'une image exprimée en pixels
@@ -67,6 +73,34 @@ print (metadata.getValues("duration")) # Pour accéder a la durée d'une vidéo.
                                   # https://docs.python.org/2/library/datetime.html#datetime.timedelta
 delta = metadata.getValues("duration")
 print "Durée : "+str(delta.seconds)+" secondes"
+```
+
+Malheureusement cette méthode implique de savoir le type du fichier en question (un fichier audio aura une durée, mais pas un fichier image par exemple). Passons a la section suivante pour obtenir la liste complète des informations sans distinction de type de fichier.
+
+## Accéder à la liste de tous les attributs disponibles
+
+Il est possible de demander à Hachoir de nous donner la liste complète des attributs disponibles (libre à nous ensuite de nous en servir dans notre code).
+
+Par exemple : 
+```python
+from hachoir_parser import createParser
+from hachoir_core.cmd_line import unicodeFilename
+from hachoir_core.tools import makePrintable
+from hachoir_core.i18n import getTerminalCharset
+from hachoir_metadata import extractMetadata
+
+filename = 'medias/photos/raspberrypi.jpg'
+metadata = extractMetadata(createParser(unicodeFilename(filename), filename))
+
+print "Liste des metadonnees Hachoir pour '"+filename+"'"
+for value in metadata:
+    if(len(value.values)>0):
+        ligne = "  "
+        ligne += value.description+" : "
+        for v in value.values:
+          ligne += v.text+" "+str(v.value)
+        ligne += " ( Attribut hachoir : "+value.key+" )"
+        print ligne
 ```
 
 # Types MIME
