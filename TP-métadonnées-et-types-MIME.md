@@ -98,7 +98,7 @@ for value in metadata:
         ligne = "  "
         ligne += value.description+" : "
         for v in value.values:
-          ligne += v.text+" "+str(v.value)
+          ligne += v.text
         ligne += " ( Attribut hachoir : "+value.key+" )"
         print ligne
 ```
