@@ -70,4 +70,4 @@ D-BUS (http://fr.wikipedia.org/wiki/D-Bus) est un mode de communication Linux pe
 
 D-BUS est utilisé sur Linux pour permettre aux programmes d'interagir, par exemple pour permettre au système d'exploitation de démarrer un navigateur internet ou une application de lecture audio ou vidéo.
 
-Nous verrons DBUS plus en détail au cours d'un autre TP.
+( A compléter )
