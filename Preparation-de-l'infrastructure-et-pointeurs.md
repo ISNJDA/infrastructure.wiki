@@ -47,6 +47,11 @@ Dans un deuxième temps, la visionneuse peut être implémentée en HTML avec Ph
 * GSTREAMER - GMediaRenderer
 * Phonegap multimedia support
 * Unmanaged Internet Architecture (http://pdos.csail.mit.edu/uia/) - MIT-based project for ad-hoc content sharing - (https://github.com/berkus/mettanode) is an example implementation.
+* WebDAV
+** Milton.io - Implementation WebDAV fonctionnant a partir d'annotations Java
+*** A fork of Milton before it went commercial ? : (https://github.com/pymonger/milton)
+** Simple Servlet 2.5 WebDAV implementation (https://github.com/zinal/webdav-simple)
+
 
 ## Plateformes équivalentes
 
@@ -54,3 +59,7 @@ Dans un deuxième temps, la visionneuse peut être implémentée en HTML avec Ph
 * BuddyCloud (http://buddycloud.com/) - offre une base similaire a Pulse, ainsi que des protocoles décentralisés de Chat, File Push, Notifications... basé sur XMPP
 * MOVIM (https://movim.eu/) a decentralized offline-capable social network.
 * Share-IT (https://github.com/ShareIt-project/ShareIt) - Système de partage décentralisé sur un navigateur web.
+* Syncany - Plateforme de synchronization Java avec support pour WebDAV, SFTP, Openstack Swift + support pour l'encryption des fichiers (https://github.com/syncany/syncany)
+* Hoodie (http://hood.ie) - Plateforme NodeJS offline-first pour le developpement d'applications web decentralisees
+* Unhosted (https://unhosted.org/getting-started/) - guidelines for decentralized web development 
+* Oasis Javascript sandboxing - https://github.com/tildeio/oasis.js - embedding untrusted content as IFRAME or Webworker with granular trusted permissions.
