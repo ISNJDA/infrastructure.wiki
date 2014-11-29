@@ -48,9 +48,9 @@ Dans un deuxième temps, la visionneuse peut être implémentée en HTML avec Ph
 * Phonegap multimedia support
 * Unmanaged Internet Architecture (http://pdos.csail.mit.edu/uia/) - MIT-based project for ad-hoc content sharing - (https://github.com/berkus/mettanode) is an example implementation.
 * WebDAV
-** Milton.io - Implementation WebDAV fonctionnant a partir d'annotations Java
-*** A fork of Milton before it went commercial ? : (https://github.com/pymonger/milton)
-** Simple Servlet 2.5 WebDAV implementation (https://github.com/zinal/webdav-simple)
+  * Milton.io - Implementation WebDAV fonctionnant a partir d'annotations Java
+    * A fork of Milton before it went commercial ? : (https://github.com/pymonger/milton)
+  *  Simple Servlet 2.5 WebDAV implementation (https://github.com/zinal/webdav-simple)
 * Mesh low-power networking that is Arduino compatible - https://pinocc.io/
 
 ## Plateformes équivalentes
