@@ -7,14 +7,14 @@ Inventé au CERN au début des années 1990 pour échanger des documents textes 
 
 Quelques exemples de requêtes HTTP :
 * http://google.com ( la page d'accueil de Google, sur le serveur Google.com )
-* http://home.web.cern.ch/topics/birth-web ( la page d'information sur la naissance du Web, hébergée au CERN )
+* http://home.web.cern.ch/fr/topics/birth-web ( la page d'information sur la naissance du Web, hébergée au CERN )
 
 # Syntaxe générale d'une requête client HTTP
 
-Si on reprend l'exemple **http://home.web.cern.ch/topics/birth-web**
+Si on reprend l'exemple **http://home.web.cern.ch/fr/topics/birth-web**
 Une requête HTTP est donc composée :
 * Du serveur internet auquel on adresse notre demande (dans notre exemple **home.web.cern.ch**, qui est un ordinateur du CERN)
-* Du chemin unique menant à la page qui nous intéresse (dans notre exemple **/topics/birth-web**)
+* Du chemin unique menant à la page qui nous intéresse (dans notre exemple **/fr/topics/birth-web**)
 
 Quand on tape l'adresse **http://home.web.cern.ch/fr/topics/birth-web** dans un navigateur Web, elle se traduit en une requête HTTP que le navigateur va envoyer au serveur pour se procurer la page correspondante (pour l'afficher).
 
