@@ -80,6 +80,17 @@ Exemple :
 GET /fr/topics/birth-web HTTP/1.1
 ```
 
+# Les appels à distance avec le protocole HTTP
+
+Comme nous l'avons mentionné, le protocole HTTP ne sert plus seulement à un utilisateur de télécharger des documents textes ou des images pour les consulter, mais il peut être utilisé pour permettre à deux ordinateurs d’échanger des informations, ou de permettre à un terminal internet d'en commander un autre.
+
+Par exemple, on pourrait utiliser un téléphone portable pour envoyer des requêtes HTTP à un serveur pour s'en servir de télécommande.
+
+Par rapport à d'autres protocoles de commandes à distance, le HTTP présente les avantages suivants :
+* Dû à sa simplicité et à la présence de navigateur Web, le HTTP est disponible sur n'importe quelle plateforme (consoles de jeux, téléphones et ordinateurs sont tous capables de parler le HTTP).
+* Parce qu'il est très répandu, sa sécurité est bien comprise, ce protocole est donc autorisé à traverser les pare-feus et les routeurs.
+
+
 # Références
 [Openclassrooms - Les requetes HTTP](http://openclassrooms.com/courses/les-requetes-http)
 [Wikipedia - HTTP](http://fr.wikipedia.org/wiki/Hypertext_Transfer_Protocol)
