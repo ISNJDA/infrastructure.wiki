@@ -46,7 +46,7 @@ http://kivy.org/docs/installation/installation-rpi.html
 
 # Usage de Kivy
 
-## Les widgets (éléments graphiques interactifs)
+## Les 'widgets' (éléments graphiques interactifs)
 A l'instar de **TkInter**, **Kivy** offre une liste d’éléments graphiques interactifs (*widget* en Anglais) qui permettent de bâtir une interface utilisateur : Boutons, Listes, Menu déroulants, Boites d’édition de texte, Boutons radio, Cases à cocher etc...
 Chaque élément graphique interactif fournit une liste d’événements qui permettent à l'utilisateur de faire des choix, saisir des données ou de déclencher une fonction.
 
@@ -84,6 +84,57 @@ Les points à noter :
 
 Comme avec TkInter, chaque *widget* Kivy offre une liste d’événements auxquelles des fonctions Python peuvent être associées.
 
-## Les gestionnaires de mise en page
+## Les 'layout managers' (gestionnaires de mise en page)
 
-Puisque **Kivy** propose de développer des applications qui fonctionnent sur des ordinateurs et des téléphones portable, une application **Kivy** doit s'adapter automatiquement à la taille de l'écran.
+Puisque **Kivy** propose de développer des applications qui fonctionnent sur des ordinateurs et des téléphones portable, une application **Kivy** doit s'adapter automatiquement à la taille de l'écran. De plus, les téléphones portables ou tablettes peuvent être mis en mode Paysage (horizontal) ou Portrait (vertical).
+Si chaque élément graphique était positionné en termes de coordonnées (x, y), il faudrait recalculer la taille et la position de chaque widget pour chaque taille d’écran.
+
+Pour éviter cela, on peut employer un gestionnaire de mise en page (Layout Manager), qui va se charger d'appliquer une politique de mise en page et s'assurer que l'application reste visuellement harmonieuse et utilisable.
+
+**Kivy** offre plusieurs gestionnaires dont une démonstration animée peut être vue a cette adresse : 
+http://kivy.org/docs/guide/widgets.html#organize-with-layouts
+
+Il est possible de combiner plusieurs gestionnaires de mise en page.
+L'exemple suivant crée : 
+* Une mise en page Box verticale (**BoxLayout**), composée : 
+** D'une mise en page Grille (**GridLayout**) à trois colonnes comprenant trois boutons (rouge, bleu, vert)
+** D'un bouton gris
+
+```python
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
+import kivy
+from kivy.uix.gridlayout import GridLayout
+from kivy.app import App
+from kivy.uix.button import Button
+from kivy.uix.boxlayout import BoxLayout
+
+kivy.require('1.8.0')
+
+class LayoutApp(App):
+    def build(self):
+        boite = BoxLayout(orientation="vertical", padding =10)
+        
+        grille = GridLayout(rows=2, cols=3, padding =10, spacing = 5)
+        btn1 = Button(text='Premier bouton', background_color=[1,0,0,1]) # bouton Rouge
+        btn2 = Button(text='Deuxieme bouton', background_color=[0,0,1,1]) # bouton Bleu
+        btn3 = Button(text='Troisieme bouton', background_color=[0,1,0,1])  # bouton Vert
+        grille.add_widget(btn1)
+        grille.add_widget(btn2)
+        grille.add_widget(btn3)
+        
+        boite.add_widget(grille)
+        
+        boutonDuBas = Button(text='Bouton du bas', background_color=[1,1,1,1]) # bouton Gris
+        boite.add_widget(boutonDuBas)
+        
+        return boite
+
+if __name__ == '__main__':
+    LayoutApp().run()
+```
+
+Exercices : 
+*
+*
+* 
