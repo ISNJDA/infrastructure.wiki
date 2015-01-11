@@ -113,9 +113,9 @@ kivy.require('1.8.0')
 
 class LayoutApp(App):
     def build(self):
-        boite = BoxLayout(orientation="vertical", padding =10)
+        boite = BoxLayout(orientation="vertical", padding = 10)
         
-        grille = GridLayout(rows=2, cols=3, padding =10, spacing = 5)
+        grille = GridLayout(rows=1, cols=3, padding = 10, spacing = 5)
         btn1 = Button(text='Premier bouton', background_color=[1,0,0,1]) # bouton Rouge
         btn2 = Button(text='Deuxieme bouton', background_color=[0,0,1,1]) # bouton Bleu
         btn3 = Button(text='Troisieme bouton', background_color=[0,1,0,1])  # bouton Vert
@@ -135,6 +135,6 @@ if __name__ == '__main__':
 ```
 
 Exercices : 
-*
-*
-* 
+* Essayez de redimensionner la fenêtre contenant l'application. Qu'observez vous si vous réduisez trop la taille de la fenêtre ?
+* A quoi servent les arguments **Padding** et **Spacing** du constructeur du GridLayout ?
+* Comment pouvez vous modifier le GridLayout pour qu'il mette les boutons Rouge et Bleu sur la première ligne et le bouton Vert sur une deuxième ligne ?
