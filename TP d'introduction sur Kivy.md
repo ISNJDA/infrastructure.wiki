@@ -97,8 +97,8 @@ http://kivy.org/docs/guide/widgets.html#organize-with-layouts
 Il est possible de combiner plusieurs gestionnaires de mise en page.
 L'exemple suivant crée : 
 * Une mise en page Box verticale (**BoxLayout**), composée : 
-** D'une mise en page Grille (**GridLayout**) à trois colonnes comprenant trois boutons (rouge, bleu, vert)
-** D'un bouton gris
+  * ...d'une mise en page Grille (**GridLayout**) à une rangée (*rows* en anglais) et trois colonnes (*cols* pour *columns* en anglais) comprenant trois boutons (rouge, bleu, vert).
+  * ...d'un bouton gris qui occupe toute la largeur de la fenetre.
 
 ```python
 #!/usr/bin/env python
