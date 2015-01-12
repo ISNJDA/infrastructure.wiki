@@ -76,11 +76,13 @@ if __name__ == '__main__':
     BoutonApp().run()
 
 ```
-
+### Exercices : 
+* Essayez de changer le TEXTE contenu dans le bouton.
+* Que contient d’après vous l'argument **instance** de la fonction **ma_fonction** ?
 Les points à noter : 
 * Les deux premières lignes en commentaire indiquent que le fichier comporte des caractères non-ASCII (par exemple le caractère "é").
-* Kivy nécessite qu'une classe avec le suffixe "App" (pour Application) soit présente dans le fichier Python. Dans notre exemple, cette classe est intitulée "BoutonApp" - Cette classe doit exposer une fonction **build()** que Kivy appelle automatiquement pour démarrer l'application.
-* Kivy ajoute aussi automatiquement d'autres fonctions à la classe "BoutonApp" - par exemple la fonction **run()** que l'on peut invoquer pour démarrer l'application.
+* Kivy nécessite qu'une classe avec le suffixe **App** (pour Application) soit présente dans le fichier Python. Dans notre exemple, cette classe est intitulée **BoutonApp** - Cette classe doit exposer une fonction **build()** que Kivy appelle automatiquement pour démarrer l'application.
+* Kivy ajoute aussi automatiquement d'autres fonctions à la classe **BoutonApp** - par exemple la fonction **run()** que l'on peut invoquer pour démarrer l'application.
 
 Comme avec TkInter, chaque *widget* Kivy offre une liste d’événements auxquelles des fonctions Python peuvent être associées.
 
@@ -134,7 +136,7 @@ if __name__ == '__main__':
     LayoutApp().run()
 ```
 
-Exercices : 
+### Exercices : 
 * Essayez de redimensionner la fenêtre contenant l'application. Qu'observez vous si vous réduisez trop la taille de la fenêtre ?
 * A quoi servent les arguments **Padding** et **Spacing** du constructeur du GridLayout ?
 * Comment pouvez vous modifier le GridLayout pour qu'il mette les boutons Rouge et Bleu sur la première ligne et le bouton Vert sur une deuxième ligne ?
