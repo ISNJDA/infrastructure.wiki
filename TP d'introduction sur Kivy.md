@@ -140,3 +140,6 @@ if __name__ == '__main__':
 * Essayez de redimensionner la fenêtre contenant l'application. Qu'observez vous si vous réduisez trop la taille de la fenêtre ?
 * A quoi servent les arguments **Padding** et **Spacing** du constructeur du GridLayout ?
 * Comment pouvez vous modifier le GridLayout pour qu'il mette les boutons Rouge et Bleu sur la première ligne et le bouton Vert sur une deuxième ligne ?
+
+# References
+* [Exercices Pratiques avec TkInter par F. SINCERE](http://fsincere.free.fr/isn/python/cours_python_tkinter.php)
