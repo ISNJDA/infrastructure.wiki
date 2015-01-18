@@ -6,3 +6,4 @@
 * [[TP sur les formats de données textuels]]
 
 * [[TP Kivy No 1 Introduction]]
+* [[TP Kivy No 2 Le Multimedia]]
