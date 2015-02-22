@@ -36,7 +36,7 @@ sudo python setup.py install
 
 Vous pouvez ensuite exécuter quelques démos Kivy pour vérifier que l'installation a réussi : 
 ```shell
-cd kivy/examples/demo/pictures
+cd examples/demo/pictures
 python main.py
 cd ../../tutorials/pong
 python main.py
